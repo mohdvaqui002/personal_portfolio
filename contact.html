@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Mohd Vaqui</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="index.html">Mohd Vaqui</a><nav aria-label="Main navigation"><a href="index.html">Home</a>
+<a href="projects.html">Projects</a>
+<a href="articles.html">Articles</a>
+<a href="contact.html" aria-current="page">Contact</a></nav></header>
+<main><h1>Get in touch<span>.</span></h1><p>Draft a message below, then copy it into a LinkedIn conversation.</p><form><label>Your name<input name="sender" autocomplete="name" required maxlength="100"></label><label>Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label><button>Copy message</button><p id="status" role="status"></p></form><a href="https://www.linkedin.com/in/mohd-vaqui/">Open my LinkedIn profile ↗</a><script>
+document.querySelector('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const message = form.elements.message.value.trim() + '\n\n' + form.elements.sender.value.trim();
+  const status = document.getElementById('status');
+  try {
+    await navigator.clipboard.writeText(message);
+    status.textContent = 'Copied. Open LinkedIn and paste your message.';
+  } catch {
+    form.elements.message.select();
+    status.textContent = 'Copy the selected message manually, then open LinkedIn.';
+  }
+});
+</script></main>
+<footer><span>Mohd Vaqui</span><a href="https://github.com/mohdvaqui002/">GitHub ↗</a></footer>
+</body>
+</html>
